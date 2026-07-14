@@ -1,0 +1,69 @@
+---
+import type { Dictionary } from '../i18n/config';
+
+interface Props {
+  t: Dictionary;
+}
+
+const { t } = Astro.props;
+
+const icons = [
+  '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+  '<path d="M12 2a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v1a7 7 0 0 1-14 0v-1"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="8" y1="22" x2="16" y2="22"/>',
+  '<path d="M3 14v-3a9 9 0 0 1 18 0v3"/><path d="M21 14v4a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3z"/><path d="M3 14v4a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/>',
+  '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>',
+  '<path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/>',
+];
+---
+
+<section id="how-it-works" class="how-it-works">
+  <div class="container">
+    <h2>{t.howItWorks.title}</h2>
+    <ol class="steps">
+      {t.howItWorks.steps.map((step, i) => (
+        <li class="step">
+          <svg class="step-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={icons[i]} />
+          <h3>{step.title}</h3>
+          <p>{step.description}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .how-it-works h2 {
+    font-size: 1.75rem;
+    margin-bottom: var(--sp-10);
+    text-align: center;
+  }
+
+  .steps {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: var(--sp-6);
+  }
+
+  .step {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-3);
+    padding: var(--sp-6);
+    background: var(--bg-surface);
+    border-radius: var(--r-lg);
+  }
+
+  .step-icon {
+    color: var(--accent-neon);
+  }
+
+  .step h3 {
+    font-size: 1rem;
+  }
+
+  .step p {
+    color: var(--text-secondary);
+    font-size: 0.9375rem;
+  }
+</style>

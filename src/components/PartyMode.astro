@@ -1,0 +1,49 @@
+---
+import type { Dictionary } from '../i18n/config';
+
+interface Props {
+  t: Dictionary;
+}
+
+const { t } = Astro.props;
+---
+
+<section class="party-mode">
+  <div class="container party-inner">
+    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+      <circle cx="9" cy="7" r="4"></circle>
+      <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+      <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+    </svg>
+    <h2>{t.partyMode.title}</h2>
+    <p>{t.partyMode.description}</p>
+  </div>
+</section>
+
+<style>
+  .party-mode {
+    background: var(--bg-surface);
+  }
+
+  .party-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: var(--sp-4);
+    max-width: 36rem;
+  }
+
+  .party-inner svg {
+    color: var(--accent-amber);
+  }
+
+  .party-inner h2 {
+    font-size: 1.75rem;
+  }
+
+  .party-inner p {
+    color: var(--text-secondary);
+  }
+</style>

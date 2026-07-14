@@ -1,0 +1,137 @@
+---
+import type { Dictionary } from '../i18n/config';
+
+interface Props {
+  t: Dictionary;
+}
+
+const { t } = Astro.props;
+---
+
+<section class="hero">
+  <div class="container hero-inner">
+    <div class="wordmark-row">
+      <svg class="chevron" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="15 18 9 12 15 6"></polyline>
+      </svg>
+      <div class="wordmark-stack">
+        <span class="wordmark-main">VOIBACK</span>
+        <span class="wordmark-mirror" aria-hidden="true">VOIBACK</span>
+      </div>
+    </div>
+
+    <p class="tagline">{t.hero.tagline}</p>
+
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#download">{t.hero.ctaDownload}</a>
+      <a class="btn btn-secondary" href="#how-it-works">{t.hero.ctaHowItWorks}</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    padding-block: var(--sp-16);
+    text-align: center;
+  }
+
+  .hero-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--sp-6);
+  }
+
+  .wordmark-row {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-4);
+  }
+
+  .chevron {
+    color: var(--accent-neon);
+    filter: drop-shadow(var(--glow-neon));
+  }
+
+  .wordmark-stack {
+    position: relative;
+  }
+
+  .wordmark-main,
+  .wordmark-mirror {
+    display: block;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(2.5rem, 8vw, 5rem);
+    letter-spacing: 0.06em;
+    line-height: 1;
+  }
+
+  .wordmark-main {
+    position: relative;
+    z-index: 1;
+    color: var(--text-heading);
+    text-shadow: var(--glow-neon);
+  }
+
+  .wordmark-mirror {
+    position: absolute;
+    inset: 0;
+    color: var(--neon-dim);
+    opacity: 0.35;
+    transform: scaleX(-1);
+    animation: mirror-reveal 900ms var(--ease-out) both;
+  }
+
+  @keyframes mirror-reveal {
+    from {
+      opacity: 0;
+      transform: scaleX(-1) translateY(14px);
+    }
+    to {
+      opacity: 0.35;
+      transform: scaleX(-1) translateY(8px);
+    }
+  }
+
+  .tagline {
+    font-size: 1.25rem;
+    color: var(--text-secondary);
+  }
+
+  .cta-row {
+    display: flex;
+    gap: var(--sp-4);
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    padding: var(--sp-3) var(--sp-6);
+    border-radius: var(--r-pill);
+    font-weight: 600;
+    transition: opacity var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
+  }
+
+  .btn-primary {
+    background: var(--accent-neon);
+    color: var(--on-neon);
+    box-shadow: var(--glow-neon);
+  }
+
+  .btn-primary:hover {
+    opacity: 0.9;
+  }
+
+  .btn-secondary {
+    border: 1px solid var(--outline);
+    color: var(--text-primary);
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--accent-neon);
+    color: var(--accent-neon);
+  }
+</style>

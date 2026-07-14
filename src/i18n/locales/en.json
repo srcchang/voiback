@@ -1,0 +1,119 @@
+{
+  "meta": {
+    "title": "VOIBACK — Talk Backwards, Win the Party",
+    "description": "Record your voice, hear it reversed, mimic it, and let the app flip it back to compare with the original. The ultimate party voice game — play offline, no account needed."
+  },
+  "nav": {
+    "brand": "VOIBACK"
+  },
+  "hero": {
+    "tagline": "Talk Backwards, Win the Party",
+    "ctaDownload": "Download Now",
+    "ctaComingSoon": "Coming Soon",
+    "ctaHowItWorks": "See How It Works"
+  },
+  "howItWorks": {
+    "title": "How It Works",
+    "steps": [
+      { "title": "Pick a Phrase", "description": "Choose from the phrase library, or type your own challenge." },
+      { "title": "Record the Original", "description": "Record yourself saying the phrase." },
+      { "title": "Listen Reversed", "description": "The app plays your recording backwards — hear how weird it sounds." },
+      { "title": "Mimic & Record", "description": "Try to imitate the reversed sound and record your attempt." },
+      { "title": "Flip & Score", "description": "The app flips your recording back and compares it with the original for a 0–100 similarity score." }
+    ]
+  },
+  "features": {
+    "title": "Features",
+    "items": [
+      { "title": "Dual Waveform Comparison", "description": "See the original and reversed waveforms side by side." },
+      { "title": "On-device Similarity Score", "description": "Instant 0–100 scoring, computed entirely on your device." },
+      { "title": "Offline, No Account", "description": "The core game works with no internet and no sign-up." },
+      { "title": "Rich Phrase Library", "description": "Six categories of phrases, plus your own custom challenges." }
+    ]
+  },
+  "categoryShowcase": {
+    "title": "Phrase Categories",
+    "categories": ["Tongue Twisters", "Onomatopoeia", "Regional Accents", "Exclamations", "Meme Phrases", "Party Lines"],
+    "custom": "+ Custom"
+  },
+  "partyMode": {
+    "title": "Party Mode",
+    "description": "Take turns with friends and compete on a live leaderboard — perfect for parties, game nights, and get-togethers."
+  },
+  "downloadButtons": {
+    "title": "Get VOIBACK",
+    "appStore": "App Store",
+    "googlePlay": "Google Play",
+    "comingSoon": "Coming Soon"
+  },
+  "faq": {
+    "title": "FAQ",
+    "items": [
+      { "q": "Do I need internet?", "a": "The core game works offline; ads, analytics, and optional phrase updates require a connection." },
+      { "q": "Is it free?", "a": "Free with ads, with a one-time purchase to remove them." },
+      { "q": "Are my recordings uploaded?", "a": "No — recordings are processed entirely on your device and never uploaded." },
+      { "q": "What languages are supported?", "a": "Traditional Chinese, Simplified Chinese, English, Japanese, and Korean." },
+      { "q": "How many players?", "a": "Supports multiple players taking turns, great for parties." }
+    ]
+  },
+  "footer": {
+    "privacy": "Privacy Policy",
+    "terms": "Terms of Service"
+  },
+  "privacy": {
+    "title": "Privacy Policy",
+    "updated": "2026-07-14",
+    "sections": [
+      {
+        "heading": "How We Handle Your Data",
+        "body": "VOIBACK has no user accounts and no backend server. The core game (recording, reversal, playback, scoring) runs entirely on your device. Recordings are stored in a local temporary folder and are never uploaded to any server."
+      },
+      {
+        "heading": "Network Access & Third-Party Services",
+        "body": "The app still connects to the internet for:\n• google_mobile_ads (AdMob) — banner/interstitial ads.\n• Google UMP (User Messaging Platform) — shows a consent form in regions like Europe; no ads are requested before consent is resolved. You can reopen this form anytime via \"Privacy Options\" in the app.\n• app_tracking_transparency (iOS ATT) — shows the tracking transparency prompt on iOS.\n• firebase_analytics — anonymous usage analytics.\n• firebase_crashlytics — crash and error reporting.\n• firebase_remote_config — remote configuration.\n• firebase_storage — optional remote phrase library updates (best-effort: falls back to the local cache or bundled assets on failure, never blocks gameplay).\n• purchases_flutter (RevenueCat) — handles the one-time, non-consumable \"remove ads\" purchase."
+      },
+      {
+        "heading": "What We Don't Collect",
+        "body": "No account registration, no personal data collection. The microphone is used only for recording, and audio is processed locally without being transmitted."
+      },
+      {
+        "heading": "Content Rating",
+        "body": "This app is rated 4+ / Everyone."
+      },
+      {
+        "heading": "Your Rights",
+        "body": "You can delete the app at any time to remove all local data. Ad consent preferences can be adjusted anytime in the app."
+      },
+      {
+        "heading": "Contact & Updates",
+        "body": "Questions about this policy? Email srcchang@gmail.com. Updates will be reflected in the date at the top of this page."
+      }
+    ]
+  },
+  "terms": {
+    "title": "Terms of Service",
+    "updated": "2026-07-14",
+    "sections": [
+      {
+        "heading": "Service & License",
+        "body": "VOIBACK is an entertainment voice game app, licensed to you for personal, non-commercial use."
+      },
+      {
+        "heading": "Disclaimer",
+        "body": "Content is for entertainment purposes only. Similarity scores are an approximate calculation and not a professional evaluation or guarantee. You are responsible for the content and consequences of your use of the app."
+      },
+      {
+        "heading": "Purchases & Refunds",
+        "body": "In-app purchases (such as removing ads) are handled per the App Store's or Google Play's refund policy; refund requests are not handled directly by this website."
+      },
+      {
+        "heading": "Intellectual Property",
+        "body": "The VOIBACK name, logo, and original in-app content are owned by the developer and may not be reproduced or distributed without authorization."
+      },
+      {
+        "heading": "Governing Law & Contact",
+        "body": "These terms are governed by the laws of Taiwan (R.O.C.). Questions? Email srcchang@gmail.com."
+      }
+    ]
+  }
+}

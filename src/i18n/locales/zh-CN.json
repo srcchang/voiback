@@ -1,0 +1,119 @@
+{
+  "meta": {
+    "title": "VOIBACK — 倒着说，谁最像？",
+    "description": "录下你的声音，听听倒放后有多离奇，模仿它、让 App 反转回来，跟原声比对相似度。聚会必玩的声音游戏，离线即玩、无需账号。"
+  },
+  "nav": {
+    "brand": "VOIBACK"
+  },
+  "hero": {
+    "tagline": "倒着说，谁最像？",
+    "ctaDownload": "立即下载",
+    "ctaComingSoon": "即将上线",
+    "ctaHowItWorks": "看玩法"
+  },
+  "howItWorks": {
+    "title": "怎么玩",
+    "steps": [
+      { "title": "选句", "description": "从句库挑一句，或自己输入想挑战的句子。" },
+      { "title": "录原声", "description": "录下你念这句话的原始声音。" },
+      { "title": "听倒放", "description": "App 把录音倒放给你听，听听它变成什么怪声音。" },
+      { "title": "模仿并录音", "description": "试着模仿刚刚听到的倒放声音，录下你的模仿音。" },
+      { "title": "反转对照评分", "description": "App 把你的模仿音再反转回正向，跟原声比对，算出 0–100 相似度分数。" }
+    ]
+  },
+  "features": {
+    "title": "特色",
+    "items": [
+      { "title": "双波形视觉对照", "description": "原声与反转音的波形并排显示，一眼看出差异。" },
+      { "title": "本地相似度分数", "description": "0–100 分即时计算，全程在设备上完成。" },
+      { "title": "离线即玩、免账号", "description": "核心玩法完全不需要网络、不用注册。" },
+      { "title": "丰富句子库", "description": "六大分类句库，也能自定义想挑战的句子。" }
+    ]
+  },
+  "categoryShowcase": {
+    "title": "句库分类",
+    "categories": ["绕口令", "拟声词", "方言腔调", "惊叹语", "梗流行语", "聚会用语"],
+    "custom": "＋自定义句子"
+  },
+  "partyMode": {
+    "title": "多人轮流模式",
+    "description": "支持多人轮流挑战、本局排行榜，是聚会、派对、桌游夜的最佳声音游戏。"
+  },
+  "downloadButtons": {
+    "title": "立即下载",
+    "appStore": "App Store",
+    "googlePlay": "Google Play",
+    "comingSoon": "即将上线"
+  },
+  "faq": {
+    "title": "常见问题",
+    "items": [
+      { "q": "需要网络吗？", "a": "核心玩法离线即玩；广告、分析与可选句库更新会联网。" },
+      { "q": "免费吗？", "a": "免费含广告，可一次性内购去广告。" },
+      { "q": "我的录音会上传吗？", "a": "不会，录音在设备本地处理，不上传服务器。" },
+      { "q": "支持哪些语言？", "a": "繁体中文、简体中文、英文、日文、韩文。" },
+      { "q": "几个人玩？", "a": "支持多人轮流计分，适合聚会派对。" }
+    ]
+  },
+  "footer": {
+    "privacy": "隐私权政策",
+    "terms": "服务条款"
+  },
+  "privacy": {
+    "title": "隐私权政策",
+    "updated": "2026-07-14",
+    "sections": [
+      {
+        "heading": "数据处理方式",
+        "body": "VOIBACK 无用户账号、无自建后端。核心玩法（录音、倒放、反转、评分）全部在你的设备上本地完成，录音文件存放于本机临时目录，不会上传到任何服务器。"
+      },
+      {
+        "heading": "网络连接与第三方服务",
+        "body": "App 仍会联网用于以下用途：\n・google_mobile_ads（AdMob）— 显示横幅／插页广告。\n・Google UMP（User Messaging Platform）— 在欧洲等地区显示同意表单，同意解析前不会请求广告；你可在 App 内「隐私选项／管理同意」重新打开此表单。\n・app_tracking_transparency（iOS ATT）— iOS 上显示追踪透明度提示。\n・firebase_analytics — 匿名使用分析。\n・firebase_crashlytics — 崩溃与错误报告。\n・firebase_remote_config — 远程参数设置。\n・firebase_storage — 可选的远程句库更新（best-effort：读取失败会回退本机缓存或内置资源，不影响游玩）。\n・purchases_flutter（RevenueCat）— 处理一次性「去广告」内购（非消耗型、永久有效）。"
+      },
+      {
+        "heading": "我们不收集什么",
+        "body": "App 不要求账号注册、不收集个人信息。麦克风仅用于录音功能，录下的声音只在设备本地处理，不会外传。"
+      },
+      {
+        "heading": "内容分级",
+        "body": "本 App 内容分级为 4+ / Everyone，适合所有年龄层。"
+      },
+      {
+        "heading": "你的权利",
+        "body": "你可以随时删除 App 以移除本机所有数据；广告同意选项可于 App 内随时调整。"
+      },
+      {
+        "heading": "联系方式与更新",
+        "body": "若对本政策有任何疑问，欢迎来信 srcchang@gmail.com。本政策如有更新，将标注于本页最后更新日期。"
+      }
+    ]
+  },
+  "terms": {
+    "title": "服务条款",
+    "updated": "2026-07-14",
+    "sections": [
+      {
+        "heading": "服务内容与授权",
+        "body": "VOIBACK 是一款娱乐用途的声音游戏 App，授权你以个人、非商业用途安装与使用。"
+      },
+      {
+        "heading": "免责声明",
+        "body": "本 App 内容纯属娱乐，相似度分数为近似演算结果，不作为任何专业评测或保证。使用本 App 产生的内容与后果由用户自行负责。"
+      },
+      {
+        "heading": "内购与退款",
+        "body": "App 内购买（如去广告）依 App Store／Google Play 各自平台的退款政策处理，本站不另行受理退款申请。"
+      },
+      {
+        "heading": "知识产权",
+        "body": "VOIBACK 名称、标志与 App 内原创内容之知识产权皆属开发者所有，未经授权不得复制或散布。"
+      },
+      {
+        "heading": "准据法与联系方式",
+        "body": "本条款之解释与适用，以中华民国法律为准据法。若有疑问，欢迎来信 srcchang@gmail.com。"
+      }
+    ]
+  }
+}

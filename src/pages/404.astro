@@ -1,0 +1,73 @@
+---
+import '../styles/global.css';
+import { BASE } from '../consts';
+---
+
+<!doctype html>
+<html lang="zh-TW" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>404 — VOIBACK</title>
+  </head>
+  <body>
+    <main class="container not-found">
+      <div class="wordmark-row">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+        <span class="wordmark">VOIBACK</span>
+      </div>
+      <p class="zh">頁面倒轉不見了</p>
+      <p class="en">This page got reversed and lost.</p>
+      <a class="back-home" href={`${BASE}/zh-TW/`}>回首頁 / Back home</a>
+    </main>
+  </body>
+</html>
+
+<style>
+  .not-found {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: var(--sp-4);
+  }
+
+  .wordmark-row {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-3);
+  }
+
+  .wordmark-row svg {
+    color: var(--accent-neon);
+    filter: drop-shadow(var(--glow-neon));
+  }
+
+  .wordmark {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 2rem;
+    letter-spacing: 0.06em;
+    color: var(--text-heading);
+    text-shadow: var(--glow-neon);
+  }
+
+  .zh {
+    font-size: 1.25rem;
+  }
+
+  .en {
+    color: var(--text-secondary);
+  }
+
+  .back-home {
+    margin-top: var(--sp-4);
+    color: var(--accent-neon);
+    font-family: var(--font-mono);
+  }
+</style>

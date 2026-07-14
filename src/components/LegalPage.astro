@@ -1,0 +1,87 @@
+---
+interface Section {
+  heading: string;
+  body: string;
+}
+
+interface Props {
+  title: string;
+  updated: string;
+  sections: Section[];
+}
+
+const { title, updated, sections } = Astro.props;
+---
+
+<main class="container legal">
+  <h1>{title}</h1>
+  <p class="updated">{updated}</p>
+
+  <nav class="toc" aria-label="Table of contents">
+    <ol>
+      {sections.map((s, i) => (
+        <li><a href={`#section-${i}`}>{s.heading}</a></li>
+      ))}
+    </ol>
+  </nav>
+
+  {sections.map((s, i) => (
+    <section id={`section-${i}`}>
+      <h2>{s.heading}</h2>
+      <p>{s.body}</p>
+    </section>
+  ))}
+</main>
+
+<style>
+  .legal {
+    padding-block: var(--sp-12);
+    max-width: 42rem;
+  }
+
+  .legal h1 {
+    font-size: 2rem;
+  }
+
+  .updated {
+    color: var(--text-secondary);
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    margin-bottom: var(--sp-8);
+  }
+
+  .toc {
+    background: var(--bg-surface);
+    border-radius: var(--r-md);
+    padding: var(--sp-5);
+    margin-bottom: var(--sp-10);
+  }
+
+  .toc ol {
+    list-style: decimal;
+    padding-left: var(--sp-5);
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-2);
+  }
+
+  .toc a {
+    color: var(--accent-neon);
+  }
+
+  .legal section {
+    padding-block: var(--sp-6);
+    border-top: 1px solid var(--outline);
+  }
+
+  .legal h2 {
+    font-size: 1.25rem;
+    margin-bottom: var(--sp-3);
+  }
+
+  .legal p {
+    color: var(--text-primary);
+    white-space: pre-line;
+    line-height: 1.7;
+  }
+</style>

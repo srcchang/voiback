@@ -1,0 +1,65 @@
+:root {
+  /* 背景 / 表面 */
+  --bg-primary: #0A0B14;
+  --bg-surface: #1A1A2E;
+  --bg-elevated: #232342;
+  --bg-overlay: #2E2E48;
+  /* Accent */
+  --accent-neon: #00F5A0;
+  --accent-warn: #FF4D6D;
+  --accent-purple: #8B5CF6;
+  --accent-amber: #FFB020;
+  --neon-dim: #0E8F66;
+  --purple-light: #A78BFA;
+  --on-neon: #04140D;
+  /* 文字 */
+  --text-heading: #FFFFFF;
+  --text-primary: #E6E9F2;
+  --text-secondary: #8A8AA6;
+  --text-disabled: #6B6B8A;
+  /* 邊框 */
+  --outline: #3A3A5A;
+  --outline-focus: #00F5A0;
+  /* 間距（4-base） */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --sp-8: 32px;
+  --sp-10: 40px;
+  --sp-12: 48px;
+  --sp-16: 64px;
+  /* 圓角 */
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 16px;
+  --r-xl: 24px;
+  --r-pill: 999px;
+  /* 動態 */
+  --dur-fast: 150ms;
+  --dur-base: 250ms;
+  --dur-slow: 350ms;
+  --ease-out: cubic-bezier(0, 0, .2, 1);
+  --ease-in: cubic-bezier(.4, 0, 1, 1);
+  /* Glow（唯一陰影效果：blur-only，無 offset） */
+  --glow-neon: 0 0 24px rgba(0, 245, 160, .45);
+  --glow-warn: 0 0 20px rgba(255, 77, 109, .40);
+  --glow-purple: 0 0 20px rgba(139, 92, 246, .40);
+  /* Container */
+  --container: 72rem;
+  /* 字體 */
+  --font-display: 'Chakra Petch', -apple-system, BlinkMacSystemFont, "PingFang TC", "Hiragino Sans", "Noto Sans CJK TC", "Microsoft JhengHei", system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --font-body: -apple-system, BlinkMacSystemFont, "PingFang TC", "Hiragino Sans", "Noto Sans CJK TC", "Microsoft JhengHei", system-ui, sans-serif;
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+}

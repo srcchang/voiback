@@ -1,0 +1,77 @@
+---
+import { getAbsoluteLocaleUrl } from 'astro:i18n';
+import '../styles/global.css';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import { LOCALES, DEFAULT_LOCALE, OG_LOCALE, SITE, BASE, type Locale } from '../consts';
+
+interface Props {
+  locale: Locale;
+  page: 'index' | 'privacy' | 'terms';
+  title: string;
+  description: string;
+  ogImage?: string;
+}
+
+const { locale, page, title, description, ogImage = `${SITE}${BASE}/og-default.png` } = Astro.props;
+
+const relPath = page === 'index' ? '' : page;
+const canonical = getAbsoluteLocaleUrl(locale, relPath, { normalizeLocale: false });
+const alternates = Object.fromEntries(
+  LOCALES.map((l) => [l, getAbsoluteLocaleUrl(l, relPath, { normalizeLocale: false })])
+);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'VOIBACK',
+  applicationCategory: 'GameApplication',
+  operatingSystem: 'iOS, Android',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+};
+---
+
+<!doctype html>
+<html lang={locale} data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/x-icon" href={`${BASE}/favicon.ico`} />
+    <link rel="apple-touch-icon" href={`${BASE}/apple-touch-icon.png`} />
+
+    {LOCALES.map((l) => (
+      <link rel="alternate" hreflang={l} href={alternates[l]} />
+    ))}
+    <link rel="alternate" hreflang="x-default" href={alternates[DEFAULT_LOCALE]} />
+
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={OG_LOCALE[locale]} />
+    {LOCALES.filter((l) => l !== locale).map((l) => (
+      <meta property="og:locale:alternate" content={OG_LOCALE[l]} />
+    ))}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0A0B14" />
+
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />
+
+    <script is:inline>
+      // ?embed=1：供未來 App WebView 內嵌使用，隱藏導覽/頁尾。?theme= 在本站是 no-op，不解析。
+      if (new URLSearchParams(location.search).get('embed') === '1') {
+        document.documentElement.dataset.embed = 'true';
+      }
+    </script>
+  </head>
+  <body>
+    <Nav locale={locale} page={page} />
+    <slot />
+    <Footer locale={locale} />
+  </body>
+</html>

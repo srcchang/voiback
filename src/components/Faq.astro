@@ -1,0 +1,67 @@
+---
+import type { Dictionary } from '../i18n/config';
+
+interface Props {
+  t: Dictionary;
+}
+
+const { t } = Astro.props;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: t.faq.items.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: { '@type': 'Answer', text: item.a },
+  })),
+};
+---
+
+<section class="faq">
+  <div class="container">
+    <h2>{t.faq.title}</h2>
+    <div class="items">
+      {t.faq.items.map((item) => (
+        <details class="item">
+          <summary>{item.q}</summary>
+          <p>{item.a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />
+
+<style>
+  .faq h2 {
+    font-size: 1.75rem;
+    margin-bottom: var(--sp-8);
+    text-align: center;
+  }
+
+  .items {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-3);
+    max-width: 42rem;
+    margin-inline: auto;
+  }
+
+  .item {
+    padding: var(--sp-4) var(--sp-5);
+    background: var(--bg-surface);
+    border-radius: var(--r-md);
+  }
+
+  .item summary {
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .item p {
+    margin-top: var(--sp-3);
+    color: var(--text-secondary);
+  }
+</style>

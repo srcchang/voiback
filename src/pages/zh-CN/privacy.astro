@@ -1,0 +1,11 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import LegalPage from '../../components/LegalPage.astro';
+import { useTranslations } from '../../i18n/config';
+
+const t = useTranslations('zh-CN');
+---
+
+<BaseLayout locale="zh-CN" page="privacy" title={`${t.privacy.title} — VOIBACK`} description={t.privacy.title}>
+  <LegalPage title={t.privacy.title} updated={t.privacy.updated} sections={t.privacy.sections} />
+</BaseLayout>

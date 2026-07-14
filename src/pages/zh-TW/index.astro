@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Hero from '../../components/Hero.astro';
+import HowItWorks from '../../components/HowItWorks.astro';
+import Features from '../../components/Features.astro';
+import CategoryShowcase from '../../components/CategoryShowcase.astro';
+import PartyMode from '../../components/PartyMode.astro';
+import DownloadButtons from '../../components/DownloadButtons.astro';
+import Faq from '../../components/Faq.astro';
+import Waveform from '../../components/Waveform.astro';
+import { useTranslations } from '../../i18n/config';
+
+const t = useTranslations('zh-TW');
+---
+
+<BaseLayout locale="zh-TW" page="index" title={t.meta.title} description={t.meta.description}>
+  <main>
+    <Hero t={t} />
+    <Waveform />
+    <HowItWorks t={t} />
+    <Features t={t} />
+    <CategoryShowcase t={t} />
+    <PartyMode t={t} />
+    <DownloadButtons t={t} />
+    <Faq t={t} />
+  </main>
+</BaseLayout>

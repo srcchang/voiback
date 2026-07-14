@@ -1,0 +1,11 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import LegalPage from '../../components/LegalPage.astro';
+import { useTranslations } from '../../i18n/config';
+
+const t = useTranslations('ja');
+---
+
+<BaseLayout locale="ja" page="terms" title={`${t.terms.title} — VOIBACK`} description={t.terms.title}>
+  <LegalPage title={t.terms.title} updated={t.terms.updated} sections={t.terms.sections} />
+</BaseLayout>

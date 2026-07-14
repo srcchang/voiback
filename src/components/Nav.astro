@@ -1,0 +1,73 @@
+---
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import { LOCALES, type Locale } from '../consts';
+
+interface Props {
+  locale: Locale;
+  page: 'index' | 'privacy' | 'terms';
+}
+
+const { locale, page } = Astro.props;
+const relPath = page === 'index' ? '' : page;
+---
+
+<header class="nav" data-embed-hide>
+  <div class="container nav-inner">
+    <a class="brand" href={getRelativeLocaleUrl(locale, '', { normalizeLocale: false })} aria-label="VOIBACK">VOIBACK</a>
+    <nav class="lang-switcher" aria-label="Language">
+      {LOCALES.map((l) => (
+        <a
+          href={getRelativeLocaleUrl(l, relPath, { normalizeLocale: false })}
+          aria-current={l === locale ? 'true' : undefined}
+        >
+          {l}
+        </a>
+      ))}
+    </nav>
+  </div>
+</header>
+
+<style>
+  .nav {
+    padding-block: var(--sp-4);
+    border-bottom: 1px solid var(--outline);
+  }
+
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sp-4);
+  }
+
+  .brand {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.25rem;
+    letter-spacing: 0.05em;
+    color: var(--text-heading);
+  }
+
+  .lang-switcher {
+    display: flex;
+    gap: var(--sp-3);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+  }
+
+  .lang-switcher a {
+    color: var(--text-secondary);
+    padding: var(--sp-1) var(--sp-2);
+    border-radius: var(--r-sm);
+    transition: color var(--dur-fast) var(--ease-out);
+  }
+
+  .lang-switcher a:hover {
+    color: var(--text-primary);
+  }
+
+  .lang-switcher a[aria-current='true'] {
+    color: var(--accent-neon);
+  }
+</style>

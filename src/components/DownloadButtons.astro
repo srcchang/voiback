@@ -1,0 +1,68 @@
+---
+import type { Dictionary } from '../i18n/config';
+import { LAUNCHED, APP_STORE_URL, GOOGLE_PLAY_URL } from '../consts';
+
+interface Props {
+  t: Dictionary;
+}
+
+const { t } = Astro.props;
+const stores = [
+  { label: t.downloadButtons.appStore, url: APP_STORE_URL },
+  { label: t.downloadButtons.googlePlay, url: GOOGLE_PLAY_URL },
+];
+---
+
+<section id="download" class="download">
+  <div class="container download-inner">
+    <h2>{t.downloadButtons.title}</h2>
+    {LAUNCHED ? (
+      <div class="badges">
+        {stores.filter((s) => s.url).map((s) => (
+          <a class="badge" href={s.url}>{s.label}</a>
+        ))}
+      </div>
+    ) : (
+      <div class="badges">
+        <span class="badge badge-disabled" aria-disabled="true">{t.downloadButtons.comingSoon}</span>
+      </div>
+    )}
+  </div>
+</section>
+
+<style>
+  .download-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: var(--sp-6);
+  }
+
+  .download h2 {
+    font-size: 1.75rem;
+  }
+
+  .badges {
+    display: flex;
+    gap: var(--sp-4);
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .badge {
+    padding: var(--sp-3) var(--sp-8);
+    border-radius: var(--r-pill);
+    background: var(--accent-neon);
+    color: var(--on-neon);
+    font-weight: 600;
+    box-shadow: var(--glow-neon);
+  }
+
+  .badge-disabled {
+    background: var(--bg-elevated);
+    color: var(--text-disabled);
+    box-shadow: none;
+    cursor: not-allowed;
+  }
+</style>

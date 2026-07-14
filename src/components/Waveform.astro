@@ -1,0 +1,39 @@
+---
+// 靜態雙波形 SVG motif：neon 原音／warn 反轉音，重疊處用 mix-blend-mode: screen 呈現青白疊色。可當 section divider 重用。
+---
+
+<div class="waveform" aria-hidden="true">
+  <svg viewBox="0 0 400 60" preserveAspectRatio="none" width="100%" height="60">
+    <polyline
+      class="wave wave-neon"
+      points="0,30 20,10 40,45 60,15 80,40 100,20 120,35 140,12 160,42 180,18 200,30 220,10 240,45 260,15 280,40 300,20 320,35 340,12 360,42 380,18 400,30"
+      fill="none"
+    ></polyline>
+    <polyline
+      class="wave wave-warn"
+      points="0,30 20,42 40,18 60,40 80,15 100,35 120,20 140,42 160,12 180,40 200,30 220,42 240,18 260,40 280,15 300,35 320,20 340,42 360,12 380,40 400,30"
+      fill="none"
+    ></polyline>
+  </svg>
+</div>
+
+<style>
+  .waveform {
+    mix-blend-mode: normal;
+  }
+
+  .wave {
+    stroke-width: 2;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .wave-neon {
+    stroke: var(--accent-neon);
+    mix-blend-mode: screen;
+  }
+
+  .wave-warn {
+    stroke: var(--accent-warn);
+    mix-blend-mode: screen;
+  }
+</style>
