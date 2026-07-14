@@ -17,5 +17,5 @@ export const OG_LOCALE: Record<Locale, string> = {
 // App 尚未上架：LAUNCHED=false 時 DownloadButtons 顯示「即將上線」，不 render 死連結。
 // 上架後：把 LAUNCHED 設 true、填入 APP_STORE_URL 即可切換，毋須改版型。
 export const LAUNCHED = false;
-export const APP_STORE_URL = '';
+export const APP_STORE_URL = 'https://apps.apple.com/app/id6783258716';
 export const GOOGLE_PLAY_URL = 'https://play.google.com/store/apps/details?id=com.src.app.voiback';
