@@ -18,9 +18,22 @@ const icons = [
 <section class="features">
   <div class="container">
     <h2>{t.features.title}</h2>
+
+    <div class="score-gauge" data-reveal>
+      <div class="ring" data-score="87">
+        <svg viewBox="0 0 120 120" aria-hidden="true">
+          <circle class="track" cx="60" cy="60" r="52"></circle>
+          {/* 靜態 fallback = 87%（C=2πr≈326.73, offset=C*(1-0.87)≈42.5）；有 JS 時由 script 接管 count-up */}
+          <circle class="fill" cx="60" cy="60" r="52" stroke-dasharray="326.73" stroke-dashoffset="42.5"></circle>
+        </svg>
+        <span class="num" aria-hidden="true">87</span>
+      </div>
+      <p class="score-caption">{t.features.scoreCaption}</p>
+    </div>
+
     <ul class="grid">
       {t.features.items.map((item, i) => (
-        <li class="card">
+        <li class="card" data-reveal style={`--reveal-i:${i}`}>
           <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={icons[i]} />
           <h3>{item.title}</h3>
           <p>{item.description}</p>
@@ -37,6 +50,59 @@ const icons = [
     text-align: center;
   }
 
+  .score-gauge {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--sp-3);
+    margin-bottom: var(--sp-12);
+  }
+
+  .ring {
+    position: relative;
+    width: 148px;
+    height: 148px;
+  }
+
+  .ring svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  .ring .track {
+    fill: none;
+    stroke: var(--bg-elevated);
+    stroke-width: 10;
+  }
+
+  .ring .fill {
+    fill: none;
+    stroke: var(--accent-neon);
+    stroke-width: 10;
+    stroke-linecap: round;
+    transform: rotate(-90deg);
+    transform-origin: 60px 60px;
+    filter: drop-shadow(var(--glow-neon));
+    /* JS 未跑（無 JS）時退回滿環，數字則保留靜態 87 由 fallback 顯示 */
+  }
+
+  .ring .num {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-mono);
+    font-weight: 600;
+    font-size: 2.75rem;
+    color: var(--accent-neon);
+  }
+
+  .score-caption {
+    color: var(--text-secondary);
+    font-size: 0.9375rem;
+  }
+
   .grid {
     list-style: none;
     display: grid;
@@ -51,6 +117,14 @@ const icons = [
     padding: var(--sp-6);
     border: 1px solid var(--outline);
     border-radius: var(--r-lg);
+    transition:
+      transform var(--dur-base) var(--ease-out),
+      border-color var(--dur-base) var(--ease-out);
+  }
+
+  .card:hover {
+    transform: translateY(-3px);
+    border-color: var(--accent-purple);
   }
 
   .card svg {
@@ -66,3 +140,46 @@ const icons = [
     font-size: 0.9375rem;
   }
 </style>
+
+<script>
+  // 相似度分數 count-up + 環形儀表：捲入視窗才從 0 跑到 data-score。
+  // reduced-motion 直接顯示終值；無 JS 時 HTML 已靜態呈現終態（見 markup fallback）。
+  const ring = document.querySelector<HTMLElement>('.ring[data-score]');
+  if (ring) {
+    const target = Number(ring.dataset.score);
+    const num = ring.querySelector('.num')!;
+    const fill = ring.querySelector<SVGCircleElement>('.fill')!;
+    const C = 2 * Math.PI * 52;
+    fill.style.strokeDasharray = String(C);
+
+    const setProgress = (v: number) => {
+      num.textContent = String(Math.round(v));
+      fill.style.strokeDashoffset = String(C * (1 - v / 100));
+    };
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setProgress(target);
+    } else {
+      setProgress(0);
+      const io = new IntersectionObserver(
+        (entries, obs) => {
+          for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            obs.disconnect();
+            const dur = 1400;
+            let start = 0;
+            const step = (ts: number) => {
+              if (!start) start = ts;
+              const p = Math.min((ts - start) / dur, 1);
+              setProgress(target * (1 - Math.pow(1 - p, 3))); // easeOutCubic
+              if (p < 1) requestAnimationFrame(step);
+            };
+            requestAnimationFrame(step);
+          }
+        },
+        { threshold: 0.5 }
+      );
+      io.observe(ring);
+    }
+  }
+</script>

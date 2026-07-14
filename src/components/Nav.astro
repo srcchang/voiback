@@ -1,6 +1,6 @@
 ---
 import { getRelativeLocaleUrl } from 'astro:i18n';
-import { LOCALES, type Locale } from '../consts';
+import { LOCALES, BASE, type Locale } from '../consts';
 
 interface Props {
   locale: Locale;
@@ -13,7 +13,10 @@ const relPath = page === 'index' ? '' : page;
 
 <header class="nav" data-embed-hide>
   <div class="container nav-inner">
-    <a class="brand" href={getRelativeLocaleUrl(locale, '', { normalizeLocale: false })} aria-label="VOIBACK">VOIBACK</a>
+    <a class="brand" href={getRelativeLocaleUrl(locale, '', { normalizeLocale: false })} aria-label="VOIBACK">
+      <img class="brand-icon" src={`${BASE}/app-icon.png`} alt="" width="28" height="28" />
+      VOIBACK
+    </a>
     <nav class="lang-switcher" aria-label="Language">
       {LOCALES.map((l) => (
         <a
@@ -29,8 +32,14 @@ const relPath = page === 'index' ? '' : page;
 
 <style>
   .nav {
+    position: sticky;
+    top: 0;
+    z-index: 10;
     padding-block: var(--sp-4);
     border-bottom: 1px solid var(--outline);
+    background: rgba(10, 11, 20, 0.8);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
   }
 
   .nav-inner {
@@ -41,11 +50,21 @@ const relPath = page === 'index' ? '' : page;
   }
 
   .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-2);
     font-family: var(--font-display);
     font-weight: 700;
     font-size: 1.25rem;
     letter-spacing: 0.05em;
     color: var(--text-heading);
+  }
+
+  .brand-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 22%;
+    border: 1px solid var(--outline);
   }
 
   .lang-switcher {

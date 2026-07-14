@@ -1,13 +1,14 @@
 {
   "meta": {
     "title": "VOIBACK — 거꾸로 말하기 챌린지",
-    "description": "내 목소리를 녹음하고 거꾸로 재생해서 얼마나 이상하게 들리는지 들어보세요. 따라 해서 녹음하면 앱이 다시 뒤집어 원음과 비교해줍니다. 파티에 딱 맞는 목소리 게임, 오프라인으로 바로 플레이하고 계정도 필요 없어요."
+    "description": "거꾸로 말해 봐! 녹음·역재생·따라하기, 앱이 다시 뒤집어 원음과 비교. 가장 웃긴 파티 보이스 게임. 오프라인으로 바로 플레이하고 계정도 필요 없어요."
   },
   "nav": {
     "brand": "VOIBACK"
   },
   "hero": {
     "tagline": "거꾸로 말하기 챌린지",
+    "subtagline": "가장 웃긴 파티 보이스 게임",
     "ctaDownload": "지금 다운로드",
     "ctaComingSoon": "출시 예정",
     "ctaHowItWorks": "플레이 방법 보기"
@@ -24,6 +25,7 @@
   },
   "features": {
     "title": "특징",
+    "scoreCaption": "유사도 점수 — 높을수록 비슷",
     "items": [
       { "title": "이중 파형 비교", "description": "원음과 반전된 파형을 나란히 보여줍니다." },
       { "title": "온디바이스 유사도 점수", "description": "0~100점을 기기에서 즉시 계산합니다." },
@@ -36,12 +38,25 @@
     "categories": ["잰말놀이", "의성어", "사투리", "감탄사", "밈·유행어", "파티 용어"],
     "custom": "＋직접 추가"
   },
+  "exampleReel": {
+    "title": "거꾸로 읽으면?",
+    "labelOriginal": "정방향",
+    "labelReversed": "역재생",
+    "items": [
+      { "text": "간장공장공장장", "category": "잰말놀이", "phonetic": "" },
+      { "text": "내가그린기린그림", "category": "잰말놀이", "phonetic": "" },
+      { "text": "경찰청철창살", "category": "잰말놀이", "phonetic": "" },
+      { "text": "꼬끼오", "category": "의성어", "phonetic": "" },
+      { "text": "킹받네", "category": "밈/유행어", "phonetic": "" },
+      { "text": "갓생", "category": "밈/유행어", "phonetic": "" }
+    ]
+  },
   "partyMode": {
     "title": "파티 모드",
-    "description": "친구들과 돌아가며 도전하고 실시간 순위를 겨뤄보세요. 파티와 모임에 딱 맞는 목소리 게임입니다."
+    "description": "플레이어 수를 설정하고 폰을 돌리기만, 앱이 모두의 점수를 기록. 파티·게임 나이트·모임에 딱인 아이스브레이커. 완벽하게 해내든 완전히 망치든, 결말은 늘 모두 빵 터집니다."
   },
   "downloadButtons": {
-    "title": "지금 받기",
+    "title": "누가 거꾸로 말하기 달인인지 확인하세요",
     "appStore": "App Store",
     "googlePlay": "Google Play",
     "comingSoon": "출시 예정"

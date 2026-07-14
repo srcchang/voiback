@@ -1,13 +1,14 @@
 {
   "meta": {
     "title": "VOIBACK — Talk Backwards, Win the Party",
-    "description": "Record your voice, hear it reversed, mimic it, and let the app flip it back to compare with the original. The ultimate party voice game — play offline, no account needed."
+    "description": "Say it backwards! Record, reverse, mimic, and flip it back to compare — the funniest party voice game. Plays offline, no account needed."
   },
   "nav": {
     "brand": "VOIBACK"
   },
   "hero": {
     "tagline": "Talk Backwards, Win the Party",
+    "subtagline": "The funniest party voice game",
     "ctaDownload": "Download Now",
     "ctaComingSoon": "Coming Soon",
     "ctaHowItWorks": "See How It Works"
@@ -24,6 +25,7 @@
   },
   "features": {
     "title": "Features",
+    "scoreCaption": "Similarity score — higher is closer",
     "items": [
       { "title": "Dual Waveform Comparison", "description": "See the original and reversed waveforms side by side." },
       { "title": "On-device Similarity Score", "description": "Instant 0–100 scoring, computed entirely on your device." },
@@ -36,12 +38,25 @@
     "categories": ["Tongue Twisters", "Onomatopoeia", "Regional Accents", "Exclamations", "Meme Phrases", "Party Lines"],
     "custom": "+ Custom"
   },
+  "exampleReel": {
+    "title": "Say it backwards",
+    "labelOriginal": "Forward",
+    "labelReversed": "Reversed",
+    "items": [
+      { "text": "She sells seashells", "category": "Tongue Twisters", "phonetic": "" },
+      { "text": "Red lorry yellow lorry", "category": "Tongue Twisters", "phonetic": "" },
+      { "text": "Unique New York", "category": "Tongue Twisters", "phonetic": "" },
+      { "text": "Splish splash", "category": "Sound Effects", "phonetic": "" },
+      { "text": "We're so back", "category": "Internet Memes", "phonetic": "" },
+      { "text": "Let him cook", "category": "Internet Memes", "phonetic": "" }
+    ]
+  },
   "partyMode": {
     "title": "Party Mode",
-    "description": "Take turns with friends and compete on a live leaderboard — perfect for parties, game nights, and get-togethers."
+    "description": "Set the number of players and pass the phone around — VOIBACK tracks everyone's score. The perfect icebreaker for parties, game nights, and road trips. Nail it or butcher it, everyone cracks up."
   },
   "downloadButtons": {
-    "title": "Get VOIBACK",
+    "title": "Find out who can really talk backwards",
     "appStore": "App Store",
     "googlePlay": "Google Play",
     "comingSoon": "Coming Soon"

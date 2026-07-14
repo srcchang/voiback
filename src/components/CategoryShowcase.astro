@@ -12,10 +12,10 @@ const { t } = Astro.props;
   <div class="container">
     <h2>{t.categoryShowcase.title}</h2>
     <ul class="chips">
-      {t.categoryShowcase.categories.map((category) => (
-        <li class="chip">{category}</li>
+      {t.categoryShowcase.categories.map((category, i) => (
+        <li class="chip" data-reveal style={`--reveal-i:${i}`}>{category}</li>
       ))}
-      <li class="chip chip-custom">{t.categoryShowcase.custom}</li>
+      <li class="chip chip-custom" data-reveal style={`--reveal-i:${t.categoryShowcase.categories.length}`}>{t.categoryShowcase.custom}</li>
     </ul>
   </div>
 </section>
@@ -42,6 +42,16 @@ const { t } = Astro.props;
     border: 1px solid var(--outline);
     font-family: var(--font-mono);
     font-size: 0.875rem;
+    transition:
+      transform var(--dur-fast) var(--ease-out),
+      border-color var(--dur-fast) var(--ease-out),
+      color var(--dur-fast) var(--ease-out);
+  }
+
+  .chip:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent-neon);
+    color: var(--accent-neon);
   }
 
   .chip-custom {

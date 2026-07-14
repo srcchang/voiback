@@ -1,39 +1,51 @@
 ---
-// 靜態雙波形 SVG motif：neon 原音／warn 反轉音，重疊處用 mix-blend-mode: screen 呈現青白疊色。可當 section divider 重用。
+// 動態等化器 motif：一排直條 bar 持續高低跳動（neon 原音、warn 反轉音雙色），當 Hero 下方的 section divider。
+// 每根 bar 用錯開的負 animation-delay 造出波動；reduced-motion 下全域規則會把動畫凍結成 keyframe 終態（各 bar 的 --h 靜態波形）。
+const BAR_COUNT = 28;
+const bars = Array.from({ length: BAR_COUNT }, (_, i) =>
+  Number((0.35 + 0.55 * Math.abs(Math.sin(i * 0.7))).toFixed(2))
+);
 ---
 
-<div class="waveform" aria-hidden="true">
-  <svg viewBox="0 0 400 60" preserveAspectRatio="none" width="100%" height="60">
-    <polyline
-      class="wave wave-neon"
-      points="0,30 20,10 40,45 60,15 80,40 100,20 120,35 140,12 160,42 180,18 200,30 220,10 240,45 260,15 280,40 300,20 320,35 340,12 360,42 380,18 400,30"
-      fill="none"
-    ></polyline>
-    <polyline
-      class="wave wave-warn"
-      points="0,30 20,42 40,18 60,40 80,15 100,35 120,20 140,42 160,12 180,40 200,30 220,42 240,18 260,40 280,15 300,35 320,20 340,42 360,12 380,40 400,30"
-      fill="none"
-    ></polyline>
-  </svg>
+<div class="equalizer" aria-hidden="true">
+  {bars.map((h, i) => (
+    <span class="bar" style={`--h:${h};--i:${i}`}></span>
+  ))}
 </div>
 
 <style>
-  .waveform {
-    mix-blend-mode: normal;
+  .equalizer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    height: 60px;
   }
 
-  .wave {
-    stroke-width: 2;
-    vector-effect: non-scaling-stroke;
+  .bar {
+    width: 4px;
+    height: 100%;
+    border-radius: var(--r-pill);
+    background: var(--accent-neon);
+    box-shadow: 0 0 8px rgba(0, 245, 160, 0.5);
+    transform-origin: center;
+    /* keyframe 終態 = 各自的 --h → reduced-motion 凍結時呈現靜態波形 */
+    transform: scaleY(var(--h));
+    animation: eq 900ms var(--ease-out) calc(var(--i) * -80ms) infinite alternate;
   }
 
-  .wave-neon {
-    stroke: var(--accent-neon);
-    mix-blend-mode: screen;
+  /* 每第 4 根為 warn 色，呼應「原音／反轉音」雙色母題 */
+  .bar:nth-child(4n) {
+    background: var(--accent-warn);
+    box-shadow: 0 0 8px rgba(255, 77, 109, 0.5);
   }
 
-  .wave-warn {
-    stroke: var(--accent-warn);
-    mix-blend-mode: screen;
+  @keyframes eq {
+    from {
+      transform: scaleY(0.15);
+    }
+    to {
+      transform: scaleY(var(--h));
+    }
   }
 </style>

@@ -1,13 +1,14 @@
 {
   "meta": {
     "title": "VOIBACK — 倒着说，谁最像？",
-    "description": "录下你的声音，听听倒放后有多离奇，模仿它、让 App 反转回来，跟原声比对相似度。聚会必玩的声音游戏，离线即玩、无需账号。"
+    "description": "倒着说，谁最像？录音、倒放、模仿，再让 App 反转回来比对相似度——最爆笑的派对语音游戏。离线即玩、免账号。"
   },
   "nav": {
     "brand": "VOIBACK"
   },
   "hero": {
     "tagline": "倒着说，谁最像？",
+    "subtagline": "最爆笑的派对语音游戏",
     "ctaDownload": "立即下载",
     "ctaComingSoon": "即将上线",
     "ctaHowItWorks": "看玩法"
@@ -24,6 +25,7 @@
   },
   "features": {
     "title": "特色",
+    "scoreCaption": "相似度分数，越高越像",
     "items": [
       { "title": "双波形视觉对照", "description": "原声与反转音的波形并排显示，一眼看出差异。" },
       { "title": "本地相似度分数", "description": "0–100 分即时计算，全程在设备上完成。" },
@@ -36,12 +38,25 @@
     "categories": ["绕口令", "拟声词", "方言腔调", "惊叹语", "梗流行语", "聚会用语"],
     "custom": "＋自定义句子"
   },
+  "exampleReel": {
+    "title": "倒着念，会变怎样？",
+    "labelOriginal": "原音",
+    "labelReversed": "倒放",
+    "items": [
+      { "text": "四是四十是十", "category": "绕口令", "phonetic": "sì shì sì shí shì shí" },
+      { "text": "红凤凰粉凤凰", "category": "绕口令", "phonetic": "" },
+      { "text": "吃葡萄不吐葡萄皮", "category": "绕口令", "phonetic": "" },
+      { "text": "噼里啪啦", "category": "拟声词", "phonetic": "" },
+      { "text": "破防了", "category": "网络热梗", "phonetic": "" },
+      { "text": "那咋了", "category": "网络热梗", "phonetic": "" }
+    ]
+  },
   "partyMode": {
     "title": "多人轮流模式",
-    "description": "支持多人轮流挑战、本局排行榜，是聚会、派对、桌游夜的最佳声音游戏。"
+    "description": "设定人数、手机轮流传，App 自动记本局分数——聚会、派对、桌游夜的最强破冰神器。不管模仿得神还是彻底走钟，全场都笑翻。"
   },
   "downloadButtons": {
-    "title": "立即下载",
+    "title": "看看谁才是倒放语音王",
     "appStore": "App Store",
     "googlePlay": "Google Play",
     "comingSoon": "即将上线"

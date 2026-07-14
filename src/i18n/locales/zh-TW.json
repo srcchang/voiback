@@ -1,13 +1,14 @@
 {
   "meta": {
     "title": "VOIBACK — 倒著說，誰最像？",
-    "description": "錄下你的聲音，聽聽倒放後有多離奇，模仿它、讓 App 反轉回來，跟原音比對相似度。派對／聚會必玩的聲音遊戲，離線即玩、無需帳號。"
+    "description": "倒著說，誰最像？錄音、倒放、模仿，再讓 App 反轉回來比對相似度——最爆笑的派對語音遊戲。離線即玩、免帳號。"
   },
   "nav": {
     "brand": "VOIBACK"
   },
   "hero": {
     "tagline": "倒著說，誰最像？",
+    "subtagline": "最爆笑的派對語音遊戲",
     "ctaDownload": "立即下載",
     "ctaComingSoon": "即將上線",
     "ctaHowItWorks": "看玩法"
@@ -24,6 +25,7 @@
   },
   "features": {
     "title": "特色",
+    "scoreCaption": "相似度分數，越高越像",
     "items": [
       { "title": "雙波形視覺對照", "description": "原音與反轉音的波形並排顯示，一眼看出差異。" },
       { "title": "本地相似度分數", "description": "0–100 分即時計算，全程在裝置上完成。" },
@@ -36,12 +38,25 @@
     "categories": ["繞口令", "擬聲詞", "台語腔", "驚嘆語", "迷因流行語", "派對用語"],
     "custom": "＋自訂句子"
   },
+  "exampleReel": {
+    "title": "倒著唸，會變怎樣？",
+    "labelOriginal": "原音",
+    "labelReversed": "倒放",
+    "items": [
+      { "text": "四是四十是十", "category": "繞口令", "phonetic": "ㄙˋ ㄕˋ ㄙˋ ㄕˊ ㄕˋ ㄕˊ" },
+      { "text": "紅鳳凰粉鳳凰", "category": "繞口令", "phonetic": "" },
+      { "text": "吃葡萄不吐葡萄皮", "category": "繞口令", "phonetic": "" },
+      { "text": "劈哩啪啦", "category": "擬聲詞", "phonetic": "" },
+      { "text": "是在哈囉", "category": "迷因流行語", "phonetic": "" },
+      { "text": "母湯喔", "category": "迷因流行語", "phonetic": "" }
+    ]
+  },
   "partyMode": {
     "title": "多人輪流模式",
-    "description": "支援多人輪流挑戰、本局排行榜，是聚會、派對、桌遊夜的最佳聲音遊戲。"
+    "description": "設定人數、手機輪流傳，App 自動記本局分數——聚會、派對、桌遊夜的最強破冰神器。不管模仿得神還是徹底走鐘，全場都笑翻。"
   },
   "downloadButtons": {
-    "title": "立即下載",
+    "title": "看看誰才是倒放語音王",
     "appStore": "App Store",
     "googlePlay": "Google Play",
     "comingSoon": "即將上線"

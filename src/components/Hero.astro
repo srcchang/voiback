@@ -1,5 +1,6 @@
 ---
 import type { Dictionary } from '../i18n/config';
+import { BASE } from '../consts';
 
 interface Props {
   t: Dictionary;
@@ -10,6 +11,7 @@ const { t } = Astro.props;
 
 <section class="hero">
   <div class="container hero-inner">
+    <img class="app-icon" src={`${BASE}/app-icon.png`} alt="" width="112" height="112" />
     <div class="wordmark-row">
       <svg class="chevron" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <polyline points="15 18 9 12 15 6"></polyline>
@@ -21,6 +23,7 @@ const { t } = Astro.props;
     </div>
 
     <p class="tagline">{t.hero.tagline}</p>
+    <p class="subtagline">{t.hero.subtagline}</p>
 
     <div class="cta-row">
       <a class="btn btn-primary" href="#download">{t.hero.ctaDownload}</a>
@@ -40,6 +43,26 @@ const { t } = Astro.props;
     flex-direction: column;
     align-items: center;
     gap: var(--sp-6);
+  }
+
+  .app-icon {
+    width: clamp(88px, 20vw, 112px);
+    height: auto;
+    border-radius: 22%;
+    border: 1px solid var(--outline);
+    box-shadow: var(--glow-neon);
+    animation: icon-in 600ms var(--ease-out) both;
+  }
+
+  @keyframes icon-in {
+    from {
+      opacity: 0;
+      transform: scale(0.9);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
   }
 
   .wordmark-row {
@@ -72,6 +95,24 @@ const { t } = Astro.props;
     z-index: 1;
     color: var(--text-heading);
     text-shadow: var(--glow-neon);
+    transform-origin: center;
+    /* 開場：先水平鏡射（演示「倒放」）再翻正。reduced-motion 由全域規則凍結成終態（正確方向）。 */
+    animation: wordmark-flip 720ms var(--ease-out) both;
+  }
+
+  @keyframes wordmark-flip {
+    0% {
+      transform: scaleX(-1);
+      opacity: 0.4;
+    }
+    45% {
+      transform: scaleX(-1);
+      opacity: 1;
+    }
+    100% {
+      transform: scaleX(1);
+      opacity: 1;
+    }
   }
 
   .wordmark-mirror {
@@ -99,6 +140,14 @@ const { t } = Astro.props;
     color: var(--text-secondary);
   }
 
+  .subtagline {
+    margin-top: calc(var(--sp-4) * -1);
+    font-family: var(--font-mono);
+    font-size: 0.9375rem;
+    letter-spacing: 0.04em;
+    color: var(--accent-neon);
+  }
+
   .cta-row {
     display: flex;
     gap: var(--sp-4);
@@ -112,7 +161,15 @@ const { t } = Astro.props;
     padding: var(--sp-3) var(--sp-6);
     border-radius: var(--r-pill);
     font-weight: 600;
-    transition: opacity var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
+    transition:
+      transform var(--dur-fast) var(--ease-out),
+      box-shadow var(--dur-fast) var(--ease-out),
+      border-color var(--dur-fast) var(--ease-out),
+      color var(--dur-fast) var(--ease-out);
+  }
+
+  .btn:hover {
+    transform: translateY(-1px);
   }
 
   .btn-primary {
@@ -122,7 +179,7 @@ const { t } = Astro.props;
   }
 
   .btn-primary:hover {
-    opacity: 0.9;
+    box-shadow: 0 0 34px rgba(0, 245, 160, 0.65);
   }
 
   .btn-secondary {
@@ -133,5 +190,6 @@ const { t } = Astro.props;
   .btn-secondary:hover {
     border-color: var(--accent-neon);
     color: var(--accent-neon);
+    box-shadow: var(--glow-neon);
   }
 </style>

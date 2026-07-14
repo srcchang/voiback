@@ -1,13 +1,14 @@
 {
   "meta": {
     "title": "VOIBACK — 逆さ声チャレンジ",
-    "description": "自分の声を録音して、逆再生でどれだけ変な声になるか聞いてみよう。真似して録音し、アプリで正転に戻して元の声と比較。パーティーにぴったりの声ゲーム、オフラインですぐ遊べてアカウント不要。"
+    "description": "声を逆再生して真似するだけ！録音→逆再生→対決、アプリが反転して元の声と比較。最高に笑えるパーティーボイスゲーム。オフラインですぐ遊べてアカウント不要。"
   },
   "nav": {
     "brand": "VOIBACK"
   },
   "hero": {
     "tagline": "逆さ声チャレンジ",
+    "subtagline": "最高に笑えるパーティーボイスゲーム",
     "ctaDownload": "今すぐダウンロード",
     "ctaComingSoon": "近日公開",
     "ctaHowItWorks": "遊び方を見る"
@@ -24,6 +25,7 @@
   },
   "features": {
     "title": "特徴",
+    "scoreCaption": "類似度スコア — 高いほどそっくり",
     "items": [
       { "title": "波形を比較", "description": "元の音と反転後の波形を並べて表示。" },
       { "title": "その場でスコア計算", "description": "0〜100点のスコアを端末内で即座に計算。" },
@@ -36,12 +38,25 @@
     "categories": ["早口言葉", "擬音語", "方言", "感嘆詞", "ミーム・流行語", "パーティー用語"],
     "custom": "＋自分で追加"
   },
+  "exampleReel": {
+    "title": "逆さに読むと？",
+    "labelOriginal": "正再生",
+    "labelReversed": "逆再生",
+    "items": [
+      { "text": "生麦生米生卵", "category": "早口言葉", "phonetic": "なまむぎ なまごめ なまたまご" },
+      { "text": "東京特許許可局", "category": "早口言葉", "phonetic": "とうきょう とっきょ きょかきょく" },
+      { "text": "赤巻紙青巻紙黄巻紙", "category": "早口言葉", "phonetic": "あかまきがみ あおまきがみ きまきがみ" },
+      { "text": "ピンポン", "category": "擬音語", "phonetic": "" },
+      { "text": "それな", "category": "ネットスラング", "phonetic": "" },
+      { "text": "エモい", "category": "ネットスラング", "phonetic": "" }
+    ]
+  },
   "partyMode": {
     "title": "みんなで対戦モード",
-    "description": "友達と順番に挑戦してランキングを競おう。パーティーや飲み会にぴったりの声ゲーム。"
+    "description": "プレイ人数を設定してスマホを回すだけ、アプリが全員のスコアを記録。パーティーやゲームナイトに最高のアイスブレイク。キメても大失敗しても、結末はいつも全員大爆笑。"
   },
   "downloadButtons": {
-    "title": "今すぐ入手",
+    "title": "誰が逆さ言葉の達人か確かめよう",
     "appStore": "App Store",
     "googlePlay": "Google Play",
     "comingSoon": "近日公開"

@@ -21,7 +21,7 @@ const icons = [
     <h2>{t.howItWorks.title}</h2>
     <ol class="steps">
       {t.howItWorks.steps.map((step, i) => (
-        <li class="step">
+        <li class="step" data-reveal style={`--reveal-i:${i}`}>
           <svg class="step-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={icons[i]} />
           <h3>{step.title}</h3>
           <p>{step.description}</p>

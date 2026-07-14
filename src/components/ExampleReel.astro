@@ -1,0 +1,248 @@
+---
+// 例句反轉輪播：秀真實例句（沿用 voiback_flutter 句庫）→ 演示「倒過來」。
+// A 字序反轉（reverseText，build 時預算）為主秀；B 波形鏡射 + 反向掃描 playhead 暗示「音訊倒放」。
+// 首句於 SSR 靜態呈現（無 JS 也完整可見）；有 JS 時 client 輪播其餘句子。
+import { reverseText } from '../lib/reverse.mjs';
+import type { Dictionary } from '../i18n/config';
+
+interface Props {
+  t: Dictionary;
+}
+
+const { t } = Astro.props;
+const reel = t.exampleReel;
+const items = reel.items.map((it) => ({
+  text: it.text,
+  category: it.category,
+  phonetic: it.phonetic,
+  reversed: reverseText(it.text),
+}));
+const first = items[0];
+const wavePoints = '0,14 12,4 24,20 36,7 48,16 60,5 72,18 84,9 96,14';
+---
+
+<section class="reel" data-reveal>
+  <div class="container reel-inner">
+    <h2>{reel.title}</h2>
+
+    <div class="card">
+      <span class="cat" data-reel-cat>{first.category}</span>
+
+      <div class="line">
+        <span class="tag tag-orig">{reel.labelOriginal}</span>
+        <span class="phrase" data-reel-original>{first.text}</span>
+      </div>
+      <span class="phonetic" data-reel-phonetic>{first.phonetic}</span>
+
+      <div class="wave" aria-hidden="true">
+        <svg viewBox="0 0 96 28" preserveAspectRatio="none">
+          <polyline class="w-orig" points={wavePoints} fill="none"></polyline>
+          <polyline class="w-rev" points={wavePoints} fill="none"></polyline>
+        </svg>
+        <span class="ph ph-orig"></span>
+        <span class="ph ph-rev"></span>
+      </div>
+
+      <div class="line line-rev">
+        <span class="tag tag-rev">{reel.labelReversed}</span>
+        <span class="phrase phrase-rev" data-reel-reversed>{first.reversed}</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script is:inline define:vars={{ items }}>
+  const reel = document.querySelector('.reel');
+  if (reel && items.length > 1) {
+    const card = reel.querySelector('.card');
+    const catEl = reel.querySelector('[data-reel-cat]');
+    const origEl = reel.querySelector('[data-reel-original]');
+    const revEl = reel.querySelector('[data-reel-reversed]');
+    const phEl = reel.querySelector('[data-reel-phonetic]');
+    let i = 0;
+
+    const render = () => {
+      const it = items[i];
+      catEl.textContent = it.category;
+      origEl.textContent = it.text;
+      revEl.textContent = it.reversed;
+      phEl.textContent = it.phonetic;
+    };
+
+    // reduced-motion：維持首句靜態、不輪播。
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setInterval(() => {
+        card.classList.add('swap');
+        setTimeout(() => {
+          i = (i + 1) % items.length;
+          render();
+          card.classList.remove('swap');
+        }, 260);
+      }, 3200);
+    }
+  }
+</script>
+
+<style>
+  .reel-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--sp-8);
+  }
+
+  .reel h2 {
+    font-size: 1.75rem;
+    text-align: center;
+  }
+
+  .card {
+    width: 100%;
+    max-width: 32rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--sp-3);
+    padding: var(--sp-8) var(--sp-6);
+    background: var(--bg-surface);
+    border: 1px solid var(--outline);
+    border-radius: var(--r-xl);
+  }
+
+  .cat {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    transition: opacity var(--dur-base) var(--ease-out);
+  }
+
+  .line {
+    display: flex;
+    align-items: baseline;
+    gap: var(--sp-3);
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .tag {
+    flex-shrink: 0;
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    padding: var(--sp-1) var(--sp-2);
+    border-radius: var(--r-sm);
+  }
+
+  .tag-orig {
+    color: var(--accent-neon);
+    border: 1px solid var(--neon-dim);
+  }
+
+  .tag-rev {
+    color: var(--accent-warn);
+    border: 1px solid var(--accent-warn);
+  }
+
+  .phrase {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(1.25rem, 4vw, 1.75rem);
+    color: var(--text-heading);
+    transition:
+      opacity var(--dur-base) var(--ease-out),
+      transform var(--dur-base) var(--ease-out);
+  }
+
+  .phrase-rev {
+    color: var(--accent-warn);
+  }
+
+  .phonetic {
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    color: var(--text-secondary);
+    transition: opacity var(--dur-base) var(--ease-out);
+  }
+
+  .phonetic:empty {
+    display: none;
+  }
+
+  /* 輪播換句：淡出 → 換字 → 淡入 */
+  .card.swap .phrase,
+  .card.swap .cat,
+  .card.swap .phonetic {
+    opacity: 0;
+  }
+
+  .card.swap .phrase {
+    transform: translateY(-6px);
+  }
+
+  /* B：波形鏡射（原音 neon / 倒放 warn 反向）+ 反向掃描 playhead */
+  .wave {
+    position: relative;
+    width: 100%;
+    max-width: 16rem;
+    height: 28px;
+  }
+
+  .wave svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  .w-orig {
+    stroke: var(--accent-neon);
+    stroke-width: 2;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .w-rev {
+    stroke: var(--accent-warn);
+    stroke-width: 2;
+    vector-effect: non-scaling-stroke;
+    opacity: 0.45;
+    transform: scaleX(-1);
+    transform-origin: center;
+  }
+
+  .ph {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    opacity: 0.6;
+  }
+
+  .ph-orig {
+    background: var(--accent-neon);
+    box-shadow: 0 0 8px var(--accent-neon);
+    animation: sweep-r 3.2s linear infinite;
+  }
+
+  .ph-rev {
+    background: var(--accent-warn);
+    box-shadow: 0 0 8px var(--accent-warn);
+    animation: sweep-l 3.2s linear infinite;
+  }
+
+  @keyframes sweep-r {
+    from {
+      left: 0;
+    }
+    to {
+      left: 100%;
+    }
+  }
+
+  @keyframes sweep-l {
+    from {
+      left: 100%;
+    }
+    to {
+      left: 0;
+    }
+  }
+</style>
